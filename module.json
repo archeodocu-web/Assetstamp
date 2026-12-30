@@ -1,0 +1,10 @@
+{
+  "id": "kartenstempel",
+  "title": "Kartenstempel",
+  "description": "Für Foundry VTT V14 und V13. Unter Zeichnen öffnet das Stempel-Symbol „Stamping“. Die Spielleitung kann Bildausschnitte mit Rechteck, Polygon oder Lasso kopieren und direkt als Kacheln platzieren.",
+  "version": "0.1.4",
+  "authors": [{"name": "Kartenstempel"}],
+  "compatibility": {"minimum": "13", "verified": "14", "maximum": "14"},
+  "esmodules": ["main.mjs"],
+  "styles": ["style.css"]
+}
