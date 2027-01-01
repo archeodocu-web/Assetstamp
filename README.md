@@ -1,7 +1,6 @@
 <img width="3440" height="1440" alt="grafik" src="https://github.com/user-attachments/assets/46b9e045-39e6-4793-b42e-669880e88069" />
 <img width="3440" height="1440" alt="grafik" src="https://github.com/user-attachments/assets/83eb42e5-8611-4864-ac2d-1f47feef0f94" />
-
-Kartenstempel — Map Stamps for Foundry VTT
+Assetstamp — Map Stamps for Foundry VTT
 Goal
 Kartenstempel lets the Game Master copy objects or areas directly from a scene and place them elsewhere as reusable tiles. For example, you can copy a crate from a map and place it over a cannon, or copy a patch of floor to cover an unwanted feature.
 
