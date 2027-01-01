@@ -1,7 +1,7 @@
 // The menu belongs to the Foundry scene controls. A manual popover prevents
 // the toolbar's scrolling container from clipping it on short screens.
-export const TOOL = "kartenstempel";
-export const LABEL = "Stamping";
+export const TOOL = "asset-stamp";
+export const LABEL = "Asset Stamp";
 const MENU = TOOL + "-menu";
 export function drawingGroup(controls) {
   return controls?.drawings ?? controls?.drawing;
@@ -12,7 +12,7 @@ export function paletteRoot() {
 }
 
 export function stampButton(host) {
-  const match = host?.querySelector('[data-tool="kartenstempel"], button[name="kartenstempel"], .kartenstempel-trigger');
+  const match = host?.querySelector('[data-tool="asset-stamp"], button[name="asset-stamp"], .asset-stamp-trigger');
   return match?.closest("button") ?? match?.querySelector("button") ?? match;
 }
 
@@ -22,22 +22,22 @@ export function menuContent() {
   el.setAttribute("role","group");
   el.setAttribute("aria-label",LABEL);
   el.innerHTML=`
-    <div class="ks-heading"><strong><i class="fa-solid fa-stamp" aria-hidden="true"></i> Stamping</strong>
+    <div class="as-heading"><strong><i class="fa-solid fa-stamp" aria-hidden="true"></i> Asset Stamp</strong>
       <button data-id="exit" title="Schließen (Esc)" aria-label="Schließen"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <div class="ks-pair" data-phase="select">
+    <div class="as-pair" data-phase="select">
       <button data-id="rect"><i class="fa-regular fa-square"></i> Rechteck</button>
       <button data-id="free"><i class="fa-solid fa-lasso"></i> Lasso</button>
     </div>
     <button data-id="polygon" title="Eckpunkte einzeln anklicken"><i class="fa-solid fa-draw-polygon"></i> Polygon · Eckpunkte</button>
-    <div class="ks-pair" data-phase="polygon" hidden>
+    <div class="as-pair" data-phase="polygon" hidden>
       <button data-id="undo" title="Letzten Punkt entfernen (Rechtsklick oder Rücktaste)"><i class="fa-solid fa-rotate-left"></i> Zurück</button>
       <button data-id="finish" title="Form schließen (Enter)"><i class="fa-solid fa-check"></i> Fertig</button>
     </div>
     <button data-id="soft">Weicher Rand</button>
     <button data-id="source" title="Bildquelle wechseln"></button>
     <button data-id="last"><i class="fa-solid fa-rotate-left"></i> Letzter Stempel</button>
-    <div class="ks-size" data-phase="place">
+    <div class="as-size" data-phase="place">
       <button data-id="minus" aria-label="Verkleinern">−</button>
       <button data-id="scale" title="Originalgröße">100 %</button>
       <button data-id="plus" aria-label="Vergrößern">+</button>

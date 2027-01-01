@@ -1,13 +1,13 @@
 /* Only the preview is painted over the board. All actions live in SceneControls. */
-#kartenstempel-preview {
+#asset-stamp-preview {
   position:fixed; inset:0; width:100vw; height:100vh; display:block;
   background:transparent; pointer-events:none; z-index:1; margin:0;
 }
-[aria-controls="kartenstempel-menu"][aria-expanded="true"] {
+[aria-controls="asset-stamp-menu"][aria-expanded="true"] {
   outline:2px solid var(--color-warm-2,#e6a650);
   outline-offset:1px;
 }
-#kartenstempel-menu {
+#asset-stamp-menu {
   position:fixed; inset:auto; margin:0; box-sizing:border-box;
   width:min(236px,calc(100vw - 16px)); max-height:calc(100vh - 16px);
   overflow:auto; overscroll-behavior:contain; pointer-events:auto;
@@ -16,62 +16,62 @@
   font:14px/1.35 var(--font-primary,system-ui),sans-serif;
   text-align:left; user-select:none; z-index:100;
 }
-#kartenstempel-menu:not([popover]), #kartenstempel-menu:popover-open {
+#asset-stamp-menu:not([popover]), #asset-stamp-menu:popover-open {
   display:flex; flex-direction:column; gap:6px;
 }
-#kartenstempel-menu [hidden] {display:none!important}
-#kartenstempel-menu .ks-heading, #kartenstempel-menu .ks-pair, #kartenstempel-menu .ks-size {
+#asset-stamp-menu [hidden] {display:none!important}
+#asset-stamp-menu .as-heading, #asset-stamp-menu .as-pair, #asset-stamp-menu .as-size {
   display:flex; flex-flow:row nowrap; align-items:center; gap:6px;
 }
-#kartenstempel-menu .ks-heading {justify-content:space-between; color:#ffd591}
-#kartenstempel-menu strong {font-size:15px; font-weight:650}
-#kartenstempel-menu i {margin:0 3px 0 0; pointer-events:none}
-#kartenstempel-menu button {
+#asset-stamp-menu .as-heading {justify-content:space-between; color:#ffd591}
+#asset-stamp-menu strong {font-size:15px; font-weight:650}
+#asset-stamp-menu i {margin:0 3px 0 0; pointer-events:none}
+#asset-stamp-menu button {
   all:unset; box-sizing:border-box; display:block; text-align:center;
   cursor:pointer; padding:6px 4px; background:#323442; color:#f4efe6;
   border-radius:5px; font:inherit; line-height:1.35; min-height:30px;
 }
-#kartenstempel-menu .ks-size button, #kartenstempel-menu .ks-pair button {flex:1}
-#kartenstempel-menu [data-id="scale"] {flex:2}
-#kartenstempel-menu [data-id="exit"] {width:28px; min-height:26px; padding:2px; background:none}
-#kartenstempel-menu [data-id="exit"] i {margin:0}
-#kartenstempel-menu button:enabled:hover, #kartenstempel-menu button:focus-visible {outline:1px solid #ffd591}
-#kartenstempel-menu button[aria-pressed=true] {color:#261b0e;background:#ffd591}
-#kartenstempel-menu button:disabled {opacity:.68;cursor:default}
-#kartenstempel-menu [role=status] {
+#asset-stamp-menu .as-size button, #asset-stamp-menu .as-pair button {flex:1}
+#asset-stamp-menu [data-id="scale"] {flex:2}
+#asset-stamp-menu [data-id="exit"] {width:28px; min-height:26px; padding:2px; background:none}
+#asset-stamp-menu [data-id="exit"] i {margin:0}
+#asset-stamp-menu button:enabled:hover, #asset-stamp-menu button:focus-visible {outline:1px solid #ffd591}
+#asset-stamp-menu button[aria-pressed=true] {color:#261b0e;background:#ffd591}
+#asset-stamp-menu button:disabled {opacity:.68;cursor:default}
+#asset-stamp-menu [role=status] {
   display:block; white-space:normal; font-size:12px; line-height:1.4;
   color:#d5d6e0; padding:6px 2px 0; border-top:1px solid #ffffff24;
 }
-#kartenstempel-menu [role=status].fail {color:#ffb89a}
+#asset-stamp-menu [role=status].fail {color:#ffb89a}
 
-#kartenstempel-name {
+#asset-stamp-name {
   position:fixed; inset:0; margin:auto; padding:18px; width:min(390px,92vw);
   height:fit-content; max-height:94vh; overflow:auto; pointer-events:auto;
   border:1px solid #73604a; border-radius:10px; background:#1b1c25; color:#f4efe6;
   box-shadow:0 12px 42px #0009; font:14px/1.35 var(--font-primary,system-ui),sans-serif;
   box-sizing:border-box; color-scheme:dark;
 }
-#kartenstempel-name::backdrop {background:#08091270}
-#kartenstempel-name form {display:grid; gap:12px; margin:0}
-#kartenstempel-name h2 {margin:0; color:#ffd591; border:0; font:600 19px/1.25 var(--font-primary,system-ui),sans-serif}
-#kartenstempel-name .ks-fields {display:grid; grid-template-columns:72px 1fr; gap:14px; align-items:center}
-#kartenstempel-name .ks-img {
+#asset-stamp-name::backdrop {background:#08091270}
+#asset-stamp-name form {display:grid; gap:12px; margin:0}
+#asset-stamp-name h2 {margin:0; color:#ffd591; border:0; font:600 19px/1.25 var(--font-primary,system-ui),sans-serif}
+#asset-stamp-name .as-fields {display:grid; grid-template-columns:72px 1fr; gap:14px; align-items:center}
+#asset-stamp-name .as-img {
   width:72px; height:72px; display:grid; place-items:center; border-radius:6px;
   background:repeating-conic-gradient(#40424c 0 25%,#33353e 0 50%) 0 0/16px 16px;
 }
-#kartenstempel-name canvas {position:static; display:block; max-width:68px; max-height:68px; width:auto; height:auto}
-#kartenstempel-name input {
+#asset-stamp-name canvas {position:static; display:block; max-width:68px; max-height:68px; width:auto; height:auto}
+#asset-stamp-name input {
   display:block; width:100%; box-sizing:border-box; margin-top:5px; background:#11121a;
   color:#fff; border:1px solid #777686; border-radius:4px; padding:6px; height:34px;
   user-select:text; font:inherit;
 }
-#kartenstempel-name input::placeholder {color:#b4b5c2}
-#kartenstempel-name #ks-output {overflow-wrap:anywhere; color:#d5d6e0; font-size:13px}
-#kartenstempel-name .ks-actions {display:flex; gap:8px; justify-content:flex-end}
-#kartenstempel-name button {
+#asset-stamp-name input::placeholder {color:#b4b5c2}
+#asset-stamp-name #as-output {overflow-wrap:anywhere; color:#d5d6e0; font-size:13px}
+#asset-stamp-name .as-actions {display:flex; gap:8px; justify-content:flex-end}
+#asset-stamp-name button {
   cursor:pointer; padding:6px 12px; height:auto; width:auto; border:0; border-radius:5px;
   background:#373946; color:#fff; font:inherit;
 }
-#kartenstempel-name button[type=submit] {background:#ffd591; color:#261b0e; font-weight:600}
-#kartenstempel-name button:disabled {opacity:.55; cursor:default}
-#kartenstempel-name :focus-visible, #kartenstempel-name button:enabled:hover {outline:2px solid #ffd591; outline-offset:2px}
+#asset-stamp-name button[type=submit] {background:#ffd591; color:#261b0e; font-weight:600}
+#asset-stamp-name button:disabled {opacity:.55; cursor:default}
+#asset-stamp-name :focus-visible, #asset-stamp-name button:enabled:hover {outline:2px solid #ffd591; outline-offset:2px}

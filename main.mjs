@@ -9,7 +9,7 @@ let drawingName="drawings";
 
 Hooks.once("init", () => {
   game.keybindings.register(TOOL,"start",{
-    name:"Stamping öffnen", restricted:true,
+    name:"Asset Stamp öffnen", restricted:true,
     editable:[{key:"KeyK",modifiers:["Shift"]}],
     onDown:() => {void shortcut(); return true;}
   });
@@ -21,7 +21,7 @@ Hooks.on("getSceneControlButtons", controls => {
   const tools=group.tools ??= {};
   const order=Object.values(tools).reduce((max,t)=>Math.max(max,t.order ?? 0),-1)+1;
   tools[TOOL]={
-    name:TOOL, title:LABEL, icon:"fa-solid fa-stamp kartenstempel-trigger",
+    name:TOOL, title:LABEL, icon:"fa-solid fa-stamp asset-stamp-trigger",
     order, button:true, visible:true, onChange:event=>toggle(event)
   };
 });
@@ -60,8 +60,8 @@ async function shortcut() {
       await ui.controls.activate({control:drawingName});
     if (!active && ui.controls.control?.name===drawingName) toggle();
   } catch (error) {
-    console.error("Stamping",error);
-    ui.notifications.warn("Öffne Stamping über die Zeichenwerkzeuge.");
+    console.error("Asset Stamp",error);
+    ui.notifications.warn("Öffne Asset Stamp über die Zeichenwerkzeuge.");
   }
 }
 
@@ -74,13 +74,13 @@ function toggle(event) {
   const host=paletteRoot();
   const button=stampButton(host) ?? event?.target?.closest?.("button");
   const board=canvas.app?.canvas ?? canvas.app?.view ?? document.getElementById("board");
-  if (!button || !host || !board) return ui.notifications.warn("Stamping ist in den Zeichenwerkzeugen noch nicht bereit.");
+  if (!button || !host || !board) return ui.notifications.warn("Asset Stamp ist in den Zeichenwerkzeugen noch nicht bereit.");
   active = new Session();
   try {active.open(host,button,board);}
   catch (error) {
     active?.close();
-    console.error("Stamping",error);
-    ui.notifications.warn("Stamping konnte nicht geöffnet werden.");
+    console.error("Asset Stamp",error);
+    ui.notifications.warn("Asset Stamp konnte nicht geöffnet werden.");
   }
 }
 
@@ -105,7 +105,7 @@ class Session {
     const menu=this.menu=new StampMenu();
     const root=menu.element;
     this.screen=document.createElement("canvas");
-    this.screen.id="kartenstempel-preview";
+    this.screen.id="asset-stamp-preview";
     this.screen.setAttribute("aria-hidden","true");
     document.body.append(this.screen);
     this.message=root.querySelector("[role=status]");
@@ -140,7 +140,7 @@ class Session {
       if (paletteRoot()?.contains(target)) this.close();
     });
     listen(window,"keydown",e=>{
-      if (e.target?.closest?.("#kartenstempel-name")) return;
+      if (e.target?.closest?.("#asset-stamp-name")) return;
       if (e.key==="Escape") {e.preventDefault(); e.stopImmediatePropagation(); this.close();return;}
       if (e.target?.closest?.("input,textarea,select,[contenteditable=true]")) return;
       if (!this.busy && this.mode==="polygon" && !this.clip) {
@@ -351,7 +351,7 @@ class Session {
       this.refresh();
     } catch (error) {
       if (!this.isCurrent()) return this.close();
-      console.error("Kartenstempel",error);
+      console.error("Asset Stamp",error);
       this.busy=false;
       this.refresh(clip.path ? "PNG gespeichert. Kachel konnte nicht platziert werden. Erneut klicken oder Esc drücken." :
         "Speichern fehlgeschlagen. Prüfe Upload- und Ordnerrechte im Weltordner. Esc schließt.");

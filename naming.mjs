@@ -21,12 +21,12 @@ export function availableName(base,files) {
 export function askName(clip,signal) {
   if (signal.aborted) return Promise.resolve(null);
   const dialog=document.createElement("dialog");
-  dialog.id="kartenstempel-name";
-  dialog.setAttribute("aria-labelledby","ks-title");
-  dialog.innerHTML='<form><h2 id="ks-title">Stempel benennen</h2>'+
-    '<div class="ks-fields"><div class="ks-img"></div><label>Dateiname'+
-    '<input type="text" maxlength="60" placeholder="z. B. Holzkiste" autocomplete="off" autofocus aria-describedby="ks-output"></label></div>'+
-    '<div id="ks-output" role="status"></div><div class="ks-actions">'+
+  dialog.id="asset-stamp-name";
+  dialog.setAttribute("aria-labelledby","as-title");
+  dialog.innerHTML='<form><h2 id="as-title">Stempel benennen</h2>'+
+    '<div class="as-fields"><div class="as-img"></div><label>Dateiname'+
+    '<input type="text" maxlength="60" placeholder="z. B. Holzkiste" autocomplete="off" autofocus aria-describedby="as-output"></label></div>'+
+    '<div id="as-output" role="status"></div><div class="as-actions">'+
     '<button type="button">Abbrechen</button><button type="submit">Platzieren</button></div></form>';
   const input=dialog.querySelector("input"), submit=dialog.querySelector('[type="submit"]');
   const thumb=document.createElement("canvas");
@@ -34,12 +34,12 @@ export function askName(clip,signal) {
   thumb.width=Math.max(1,Math.round(clip.img.width*scale));
   thumb.height=Math.max(1,Math.round(clip.img.height*scale));
   thumb.getContext("2d").drawImage(clip.img,0,0,thumb.width,thumb.height);
-  dialog.querySelector(".ks-img").append(thumb);
+  dialog.querySelector(".as-img").append(thumb);
   input.value=clip.baseName ?? "";
   function preview() {
     const name=stem(input.value);
     submit.disabled=!!input.value.trim() && !name;
-    dialog.querySelector("#ks-output").textContent=submit.disabled ?
+    dialog.querySelector("#as-output").textContent=submit.disabled ?
       "Bitte einen Namen mit Buchstaben oder Zahlen eingeben." :
       name ? name+".png · Bei Bedarf nummeriert" : "Leer lassen für einen automatischen Dateinamen.";
   }

@@ -1,5 +1,5 @@
 import {availableName} from "./naming.mjs";
-const ID = "kartenstempel";
+const ID = "asset-stamp";
 let prepared;
 
 export async function upload(clip, isCurrent) {
@@ -48,5 +48,5 @@ export function asTile(rect, src, level, scene, name) {
     if (tile.elevation === elevation && Number.isFinite(tile.sort)) sort = Math.max(sort,tile.sort);
   }
   return {...rect, texture:{src}, elevation, sort:sort+1, hidden:false, locked:false,
-    ...(level?.id ? {levels:[level.id], name:name || "Kartenstempel"} : {})};
+    ...(level?.id ? {levels:[level.id], name:name || "Asset Stamp"} : {})};
 }
